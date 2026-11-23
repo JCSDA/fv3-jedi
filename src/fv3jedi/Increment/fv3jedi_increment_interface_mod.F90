@@ -284,6 +284,24 @@ end subroutine fv3jedi_increment_self_schur_c
 
 ! --------------------------------------------------------------------------------------------------
 
+subroutine fv3jedi_increment_self_div_c(c_key_self,c_key_rhs) &
+           bind(c,name='fv3jedi_increment_self_div_f90')
+
+implicit none
+integer(c_int), intent(in) :: c_key_self
+integer(c_int), intent(in) :: c_key_rhs
+
+type(fv3jedi_increment), pointer :: self
+type(fv3jedi_increment), pointer :: rhs
+call fv3jedi_increment_registry%get(c_key_self, self)
+call fv3jedi_increment_registry%get(c_key_rhs,rhs)
+
+call self%self_div(rhs)
+
+end subroutine fv3jedi_increment_self_div_c
+
+! --------------------------------------------------------------------------------------------------
+
 subroutine fv3jedi_increment_self_sub_c(c_key_self,c_key_rhs) &
            bind(c,name='fv3jedi_increment_self_sub_f90')
 

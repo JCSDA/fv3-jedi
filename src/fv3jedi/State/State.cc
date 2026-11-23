@@ -196,6 +196,22 @@ void State::updateFields(const oops::Variables & newVars) {
 
 // -------------------------------------------------------------------------------------------------
 
+void State::removeFields(const oops::Variables & vars) {
+  oops::Variables newVars(vars_);
+  newVars -= vars;
+  updateFields(newVars);
+}
+
+// -------------------------------------------------------------------------------------------------
+
+void State::addFields(const oops::Variables & vars) {
+  oops::Variables newVars(vars_);
+  newVars += vars;
+  updateFields(newVars);
+}
+
+// -------------------------------------------------------------------------------------------------
+
 State & State::operator+=(const Increment & dx) {
   ASSERT(this->validTime() == dx.validTime());
   // Increment variables must be a equal to or a subset of the State variables
@@ -321,7 +337,22 @@ void State::fromFieldSet(const atlas::FieldSet & fset) {
   fv3jedi_state_from_fieldset_f90(keyState_, geom_.toFortran(), vars_, fset.get());
 }
 
-// -----------------------------------------------------------------------------
+// -------------------------------------------------------------------------------------------------
+
+void State::allReduceInPlace(const eckit::mpi::Comm & commEns) {
+  if (commEns.size() <= 1) {
+    return;
+  }
+  // fv3jedi_state_serialize covers the field values only, so the buffer can be summed.
+  const size_t size_fld = this->serialSize() - 3;
+  std::vector<double> buf(size_fld, 0.0);
+  fv3jedi_state_serialize_f90(keyState_, size_fld, buf.data());
+  commEns.allReduceInPlace(buf.data(), buf.size(), eckit::mpi::sum());
+  size_t index = 0;
+  fv3jedi_state_deserialize_f90(keyState_, buf.size(), buf.data(), index);
+}
+
+// -------------------------------------------------------------------------------------------------
 
 size_t State::serialSize() const {
   oops::Log::trace() << "State serialSize starting" << std::endl;

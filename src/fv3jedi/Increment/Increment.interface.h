@@ -26,6 +26,7 @@ extern "C" {
   void fv3jedi_increment_axpy_state_f90(const F90inc &, const double &, const F90state &);
   void fv3jedi_increment_dot_prod_f90(const F90inc &, const F90inc &, double &);
   void fv3jedi_increment_self_schur_f90(const F90inc &, const F90inc &);
+  void fv3jedi_increment_self_div_f90(const F90inc &, const F90inc &);
   void fv3jedi_increment_random_f90(const F90inc &);
   void fv3jedi_increment_diff_states_f90(const F90inc &, const F90state &, const F90state &,
                                          const F90geom &);

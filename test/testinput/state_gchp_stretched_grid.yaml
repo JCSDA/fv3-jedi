@@ -11,6 +11,9 @@ geometry:
   target_lat: 40.0
   target_lon: 262.0
 state test:
+  # fv3-jedi geometries need 6N tasks, so the allReduceInPlace test cannot build its serial
+  # member geometry.
+  skip allreduce test: true
   statefile:
     datetime: 2021-08-15T03:00:00Z
     filetype: cube sphere history

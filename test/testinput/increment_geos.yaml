@@ -1,4 +1,7 @@
 increment test:
+  # fv3-jedi geometries need 6N tasks, so the allReduceInPlace test cannot build its serial
+  # member geometry.
+  skip allreduce test: true
   date: 2020-12-14T21:00:00Z
   dirac:
     ndir: 1

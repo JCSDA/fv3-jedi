@@ -110,6 +110,8 @@ class State : public util::Printable, private util::ObjectCounter<State> {
   void write(const eckit::Configuration &) const;
   double norm() const;
 
+  void allReduceInPlace(const eckit::mpi::Comm &);
+
 // Serialize and deserialize
   size_t serialSize() const;
   void serialize(std::vector<double> &) const;
@@ -121,6 +123,8 @@ class State : public util::Printable, private util::ObjectCounter<State> {
 
 // Add or remove fields
   void updateFields(const oops::Variables &);
+  void removeFields(const oops::Variables &);
+  void addFields(const oops::Variables &);
 
 // Utilities
   const Geometry & geometry() const {return geom_;}

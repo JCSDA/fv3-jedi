@@ -20,6 +20,7 @@
 
 #include "eckit/config/Configuration.h"
 #include "eckit/exception/Exceptions.h"
+#include "eckit/mpi/Comm.h"
 
 #include "oops/base/GeometryData.h"
 #include "oops/base/Variables.h"
@@ -188,6 +189,10 @@ void Increment::schur_product_with(const Increment & dx) {
   fv3jedi_increment_self_schur_f90(keyInc_, dx.keyInc_);
 }
 // -------------------------------------------------------------------------------------------------
+void Increment::schur_quotient_with(const Increment & dx) {
+  fv3jedi_increment_self_div_f90(keyInc_, dx.keyInc_);
+}
+// -------------------------------------------------------------------------------------------------
 double Increment::dot_product_with(const Increment & other) const {
   double zz;
   fv3jedi_increment_dot_prod_f90(keyInc_, other.keyInc_, zz);
@@ -303,6 +308,19 @@ void Increment::dirac(const eckit::Configuration & config) {
   DiracParameters_ params;
   params.deserialize(config);
   fv3jedi_increment_dirac_f90(keyInc_, params.toConfiguration(), geom_.toFortran());
+}
+// -------------------------------------------------------------------------------------------------
+void Increment::allReduceInPlace(const eckit::mpi::Comm & commEns) {
+  if (commEns.size() <= 1) {
+    return;
+  }
+  // fv3jedi_increment_serialize covers the field values only, so the buffer can be summed.
+  const size_t size_inc = this->serialSize() - 3;
+  std::vector<double> buf(size_inc, 0.0);
+  fv3jedi_increment_serialize_f90(keyInc_, size_inc, buf.data());
+  commEns.allReduceInPlace(buf.data(), buf.size(), eckit::mpi::sum());
+  size_t index = 0;
+  fv3jedi_increment_deserialize_f90(keyInc_, buf.size(), buf.data(), index);
 }
 // -------------------------------------------------------------------------------------------------
 size_t Increment::serialSize() const {

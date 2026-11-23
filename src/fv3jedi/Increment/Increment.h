@@ -31,6 +31,12 @@
 #include "fv3jedi/Increment/Increment.interface.h"
 #include "fv3jedi/IO/Utils/IOBase.h"
 
+namespace eckit {
+  namespace mpi {
+    class Comm;
+  }
+}
+
 namespace oops {
   class Variables;
 }
@@ -112,6 +118,7 @@ class Increment : public util::Printable,
   void axpy(const double &, const Increment &, const bool check = true);
   double dot_product_with(const Increment &) const;
   void schur_product_with(const Increment &);
+  void schur_quotient_with(const Increment &);
   void random();
   void dirac(const eckit::Configuration &);
 
@@ -135,6 +142,8 @@ class Increment : public util::Printable,
 
 /// Other
   void accumul(const double &, const State &);
+
+  void allReduceInPlace(const eckit::mpi::Comm &);
 
 /// Serialize and deserialize
   size_t serialSize() const;

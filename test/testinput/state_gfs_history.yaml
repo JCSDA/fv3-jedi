@@ -7,6 +7,9 @@ geometry:
   npy: 13
   npz: 127
 state test:
+  # fv3-jedi geometries need 6N tasks, so the allReduceInPlace test cannot build its serial
+  # member geometry.
+  skip allreduce test: true
   statefile:
     filetype: cube sphere history
     provider: ufs

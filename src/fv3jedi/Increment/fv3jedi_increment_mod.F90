@@ -32,6 +32,7 @@ contains
   procedure, public :: random
   procedure, public :: self_add
   procedure, public :: self_schur
+  procedure, public :: self_div
   procedure, public :: self_sub
   procedure, public :: self_mul
   procedure, public :: dot_prod
@@ -123,6 +124,32 @@ do var = 1,self%nf
 enddo
 
 end subroutine self_schur
+
+! --------------------------------------------------------------------------------------------------
+
+subroutine self_div(self,rhs)
+
+! Elementwise division, where finite/0 is an error, and 0/0 returns 0.
+
+class(fv3jedi_increment), intent(inout) :: self
+class(fv3jedi_increment), intent(in)    :: rhs
+
+integer :: var
+
+call checksame(self%fields,rhs%fields,"fv3jedi_increment_mod.self_div")
+
+do var = 1,self%nf
+  if (any(abs(rhs%fields(var)%array) <= 0.0_kind_real .and. &
+          abs(self%fields(var)%array) > 0.0_kind_real)) then
+    call abor1_ftn("fv3jedi_increment_mod.self_div: divide by zero for field " &
+                   //trim(self%fields(var)%long_name))
+  endif
+  where (abs(rhs%fields(var)%array) > 0.0_kind_real)
+    self%fields(var)%array = self%fields(var)%array / rhs%fields(var)%array
+  end where
+enddo
+
+end subroutine self_div
 
 ! --------------------------------------------------------------------------------------------------
 
