@@ -14,7 +14,7 @@ cloud_liquid_ice                             | Min:+0.0000000000000000e+00 Max:+
 cloud_liquid_water                           | Min:+0.0000000000000000e+00 Max:+3.7187223337861486e-04 RMS:+2.1328689307975665e-05
 convective_cloud_area_fraction               | Min:+0.0000000000000000e+00 Max:+9.7491795754037258e-01 RMS:+4.4261669473537484e-02
 eastward_wind                                | Min:-1.0683894070909906e+02 Max:+1.7565275657988866e+02 RMS:+2.6572912740577973e+01
-eastward_wind_at_surface                     | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
+eastward_wind_at_10m                         | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
 fraction_of_ice                              | Min:+0.0000000000000000e+00 Max:+1.0000000000000000e+00 RMS:+1.4336055637502587e-01
 fraction_of_lake                             | Min:+0.0000000000000000e+00 Max:+8.2433401421318375e-01 RMS:+3.9135745916011447e-02
 fraction_of_land                             | Min:+0.0000000000000000e+00 Max:+1.0000000000000002e+00 RMS:+5.0978827022558648e-01
@@ -26,7 +26,7 @@ isotropic_variance_of_filtered_topography    | Min:+0.0000000000000000e+00 Max:+
 lower_index_where_Kh_greater_than_2          | Min:-1.0000000000000002e+00 Max:+7.1000000000000014e+01 RMS:+6.2021824558468488e+01
 mole_fraction_of_ozone_in_air                | Min:+1.2994716169944629e-02 Max:+3.6242733030632984e+01 RMS:+3.7263249064682706e+00
 northward_wind                               | Min:-1.0131538354824927e+02 Max:+1.1392380238338727e+02 RMS:+1.1336995069784003e+01
-northward_wind_at_surface                    | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
+northward_wind_at_10m                        | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
 planetary_boundary_layer_height              | Min:+5.3190487270464729e+01 Max:+3.7000529789288585e+03 RMS:+7.8871329635892425e+02
 sheleg                                       | Min:+0.0000000000000000e+00 Max:+9.9999998699110425e+14 RMS:+8.2710302491633975e+14
 skin_temperature_at_surface                  | Min:+2.2610392580881532e+02 Max:+3.0870787055848893e+02 RMS:+2.8682898951704419e+02
@@ -54,7 +54,7 @@ cloud_liquid_ice                             | Min:+0.0000000000000000e+00 Max:+
 cloud_liquid_water                           | Min:+0.0000000000000000e+00 Max:+3.7187223337861486e-04 RMS:+2.1328689307975665e-05
 convective_cloud_area_fraction               | Min:+0.0000000000000000e+00 Max:+9.7491795754037258e-01 RMS:+4.4261669473537484e-02
 eastward_wind                                | Min:-1.0683894070909906e+02 Max:+1.7565275657988866e+02 RMS:+2.6572912740577973e+01
-eastward_wind_at_surface                     | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
+eastward_wind_at_10m                         | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
 fraction_of_ice                              | Min:+0.0000000000000000e+00 Max:+1.0000000000000000e+00 RMS:+1.4336055637502587e-01
 fraction_of_lake                             | Min:+0.0000000000000000e+00 Max:+8.2433401421318375e-01 RMS:+3.9135745916011447e-02
 fraction_of_land                             | Min:+0.0000000000000000e+00 Max:+1.0000000000000002e+00 RMS:+5.0978827022558648e-01
@@ -66,7 +66,7 @@ isotropic_variance_of_filtered_topography    | Min:+0.0000000000000000e+00 Max:+
 lower_index_where_Kh_greater_than_2          | Min:-1.0000000000000002e+00 Max:+7.1000000000000014e+01 RMS:+6.2021824558468488e+01
 mole_fraction_of_ozone_in_air                | Min:+1.2994716169944629e-02 Max:+3.6242733030632984e+01 RMS:+3.7263249064682706e+00
 northward_wind                               | Min:-1.0131538354824927e+02 Max:+1.1392380238338727e+02 RMS:+1.1336995069784003e+01
-northward_wind_at_surface                    | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
+northward_wind_at_10m                        | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
 planetary_boundary_layer_height              | Min:+5.3190487270464729e+01 Max:+3.7000529789288585e+03 RMS:+7.8871329635892425e+02
 sheleg                                       | Min:+0.0000000000000000e+00 Max:+9.9999998699110425e+14 RMS:+8.2710302491633975e+14
 skin_temperature_at_surface                  | Min:+2.2610392580881532e+02 Max:+3.0870787055848893e+02 RMS:+2.8682898951704419e+02
@@ -94,7 +94,7 @@ cloud_liquid_ice                             | Min:+0.0000000000000000e+00 Max:+
 cloud_liquid_water                           | Min:+0.0000000000000000e+00 Max:+3.7187223337861486e-04 RMS:+2.1328689307975665e-05
 convective_cloud_area_fraction               | Min:+0.0000000000000000e+00 Max:+9.7491795754037258e-01 RMS:+4.4261669473537484e-02
 eastward_wind                                | Min:-1.0683894070909906e+02 Max:+1.7565275657988866e+02 RMS:+2.6572912740577973e+01
-eastward_wind_at_surface                     | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
+eastward_wind_at_10m                         | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
 fraction_of_ice                              | Min:+0.0000000000000000e+00 Max:+1.0000000000000000e+00 RMS:+1.4336055637502587e-01
 fraction_of_lake                             | Min:+0.0000000000000000e+00 Max:+8.2433401421318375e-01 RMS:+3.9135745916011447e-02
 fraction_of_land                             | Min:+0.0000000000000000e+00 Max:+1.0000000000000002e+00 RMS:+5.0978827022558648e-01
@@ -106,7 +106,7 @@ isotropic_variance_of_filtered_topography    | Min:+0.0000000000000000e+00 Max:+
 lower_index_where_Kh_greater_than_2          | Min:-1.0000000000000002e+00 Max:+7.1000000000000014e+01 RMS:+6.2021824558468488e+01
 mole_fraction_of_ozone_in_air                | Min:+1.2994716169944629e-02 Max:+3.6242733030632984e+01 RMS:+3.7263249064682706e+00
 northward_wind                               | Min:-1.0131538354824927e+02 Max:+1.1392380238338727e+02 RMS:+1.1336995069784003e+01
-northward_wind_at_surface                    | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
+northward_wind_at_10m                        | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
 planetary_boundary_layer_height              | Min:+5.3190487270464729e+01 Max:+3.7000529789288585e+03 RMS:+7.8871329635892425e+02
 sheleg                                       | Min:+0.0000000000000000e+00 Max:+9.9999998699110425e+14 RMS:+8.2710302491633975e+14
 skin_temperature_at_surface                  | Min:+2.2610392580881532e+02 Max:+3.0870787055848893e+02 RMS:+2.8682898951704419e+02
@@ -134,7 +134,7 @@ cloud_liquid_ice                             | Min:+0.0000000000000000e+00 Max:+
 cloud_liquid_water                           | Min:+0.0000000000000000e+00 Max:+3.7187223337861486e-04 RMS:+2.1328689307975665e-05
 convective_cloud_area_fraction               | Min:+0.0000000000000000e+00 Max:+9.7491795754037258e-01 RMS:+4.4261669473537484e-02
 eastward_wind                                | Min:-1.0683894070909906e+02 Max:+1.7565275657988866e+02 RMS:+2.6572912740577973e+01
-eastward_wind_at_surface                     | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
+eastward_wind_at_10m                         | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
 fraction_of_ice                              | Min:+0.0000000000000000e+00 Max:+1.0000000000000000e+00 RMS:+1.4336055637502587e-01
 fraction_of_lake                             | Min:+0.0000000000000000e+00 Max:+8.2433401421318375e-01 RMS:+3.9135745916011447e-02
 fraction_of_land                             | Min:+0.0000000000000000e+00 Max:+1.0000000000000002e+00 RMS:+5.0978827022558648e-01
@@ -146,7 +146,7 @@ isotropic_variance_of_filtered_topography    | Min:+0.0000000000000000e+00 Max:+
 lower_index_where_Kh_greater_than_2          | Min:-1.0000000000000002e+00 Max:+7.1000000000000014e+01 RMS:+6.2021824558468488e+01
 mole_fraction_of_ozone_in_air                | Min:+1.2994716169944629e-02 Max:+3.6242733030632984e+01 RMS:+3.7263249064682706e+00
 northward_wind                               | Min:-1.0131538354824927e+02 Max:+1.1392380238338727e+02 RMS:+1.1336995069784003e+01
-northward_wind_at_surface                    | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
+northward_wind_at_10m                        | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
 planetary_boundary_layer_height              | Min:+5.3190487270464729e+01 Max:+3.7000529789288585e+03 RMS:+7.8871329635892425e+02
 sheleg                                       | Min:+0.0000000000000000e+00 Max:+9.9999998699110425e+14 RMS:+8.2710302491633975e+14
 skin_temperature_at_surface                  | Min:+2.2610392580881532e+02 Max:+3.0870787055848893e+02 RMS:+2.8682898951704419e+02
@@ -174,7 +174,7 @@ cloud_liquid_ice                             | Min:+0.0000000000000000e+00 Max:+
 cloud_liquid_water                           | Min:+0.0000000000000000e+00 Max:+3.7187223337861486e-04 RMS:+2.1328689307975665e-05
 convective_cloud_area_fraction               | Min:+0.0000000000000000e+00 Max:+9.7491795754037258e-01 RMS:+4.4261669473537484e-02
 eastward_wind                                | Min:-1.0683894070909906e+02 Max:+1.7565275657988866e+02 RMS:+2.6572912740577973e+01
-eastward_wind_at_surface                     | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
+eastward_wind_at_10m                         | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
 fraction_of_ice                              | Min:+0.0000000000000000e+00 Max:+1.0000000000000000e+00 RMS:+1.4336055637502587e-01
 fraction_of_lake                             | Min:+0.0000000000000000e+00 Max:+8.2433401421318375e-01 RMS:+3.9135745916011447e-02
 fraction_of_land                             | Min:+0.0000000000000000e+00 Max:+1.0000000000000002e+00 RMS:+5.0978827022558648e-01
@@ -186,7 +186,7 @@ isotropic_variance_of_filtered_topography    | Min:+0.0000000000000000e+00 Max:+
 lower_index_where_Kh_greater_than_2          | Min:-1.0000000000000002e+00 Max:+7.1000000000000014e+01 RMS:+6.2021824558468488e+01
 mole_fraction_of_ozone_in_air                | Min:+1.2994716169944629e-02 Max:+3.6242733030632984e+01 RMS:+3.7263249064682706e+00
 northward_wind                               | Min:-1.0131538354824927e+02 Max:+1.1392380238338727e+02 RMS:+1.1336995069784003e+01
-northward_wind_at_surface                    | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
+northward_wind_at_10m                        | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
 planetary_boundary_layer_height              | Min:+5.3190487270464729e+01 Max:+3.7000529789288585e+03 RMS:+7.8871329635892425e+02
 sheleg                                       | Min:+0.0000000000000000e+00 Max:+9.9999998699110425e+14 RMS:+8.2710302491633975e+14
 skin_temperature_at_surface                  | Min:+2.2610392580881532e+02 Max:+3.0870787055848893e+02 RMS:+2.8682898951704419e+02
@@ -214,7 +214,7 @@ cloud_liquid_ice                             | Min:+0.0000000000000000e+00 Max:+
 cloud_liquid_water                           | Min:+0.0000000000000000e+00 Max:+3.7187223337861486e-04 RMS:+2.1328689307975665e-05
 convective_cloud_area_fraction               | Min:+0.0000000000000000e+00 Max:+9.7491795754037258e-01 RMS:+4.4261669473537484e-02
 eastward_wind                                | Min:-1.0683894070909906e+02 Max:+1.7565275657988866e+02 RMS:+2.6572912740577973e+01
-eastward_wind_at_surface                     | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
+eastward_wind_at_10m                         | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
 fraction_of_ice                              | Min:+0.0000000000000000e+00 Max:+1.0000000000000000e+00 RMS:+1.4336055637502587e-01
 fraction_of_lake                             | Min:+0.0000000000000000e+00 Max:+8.2433401421318375e-01 RMS:+3.9135745916011447e-02
 fraction_of_land                             | Min:+0.0000000000000000e+00 Max:+1.0000000000000002e+00 RMS:+5.0978827022558648e-01
@@ -226,7 +226,7 @@ isotropic_variance_of_filtered_topography    | Min:+0.0000000000000000e+00 Max:+
 lower_index_where_Kh_greater_than_2          | Min:-1.0000000000000002e+00 Max:+7.1000000000000014e+01 RMS:+6.2021824558468488e+01
 mole_fraction_of_ozone_in_air                | Min:+1.2994716169944629e-02 Max:+3.6242733030632984e+01 RMS:+3.7263249064682706e+00
 northward_wind                               | Min:-1.0131538354824927e+02 Max:+1.1392380238338727e+02 RMS:+1.1336995069784003e+01
-northward_wind_at_surface                    | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
+northward_wind_at_10m                        | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
 planetary_boundary_layer_height              | Min:+5.3190487270464729e+01 Max:+3.7000529789288585e+03 RMS:+7.8871329635892425e+02
 sheleg                                       | Min:+0.0000000000000000e+00 Max:+9.9999998699110425e+14 RMS:+8.2710302491633975e+14
 skin_temperature_at_surface                  | Min:+2.2610392580881532e+02 Max:+3.0870787055848893e+02 RMS:+2.8682898951704419e+02
@@ -254,7 +254,7 @@ cloud_liquid_ice                             | Min:+0.0000000000000000e+00 Max:+
 cloud_liquid_water                           | Min:+0.0000000000000000e+00 Max:+3.7187223337861486e-04 RMS:+2.1328689307975665e-05
 convective_cloud_area_fraction               | Min:+0.0000000000000000e+00 Max:+9.7491795754037258e-01 RMS:+4.4261669473537484e-02
 eastward_wind                                | Min:-1.0683894070909906e+02 Max:+1.7565275657988866e+02 RMS:+2.6572912740577973e+01
-eastward_wind_at_surface                     | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
+eastward_wind_at_10m                         | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
 fraction_of_ice                              | Min:+0.0000000000000000e+00 Max:+1.0000000000000000e+00 RMS:+1.4336055637502587e-01
 fraction_of_lake                             | Min:+0.0000000000000000e+00 Max:+8.2433401421318375e-01 RMS:+3.9135745916011447e-02
 fraction_of_land                             | Min:+0.0000000000000000e+00 Max:+1.0000000000000002e+00 RMS:+5.0978827022558648e-01
@@ -266,7 +266,7 @@ isotropic_variance_of_filtered_topography    | Min:+0.0000000000000000e+00 Max:+
 lower_index_where_Kh_greater_than_2          | Min:-1.0000000000000002e+00 Max:+7.1000000000000014e+01 RMS:+6.2021824558468488e+01
 mole_fraction_of_ozone_in_air                | Min:+1.2994716169944629e-02 Max:+3.6242733030632984e+01 RMS:+3.7263249064682706e+00
 northward_wind                               | Min:-1.0131538354824927e+02 Max:+1.1392380238338727e+02 RMS:+1.1336995069784003e+01
-northward_wind_at_surface                    | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
+northward_wind_at_10m                        | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
 planetary_boundary_layer_height              | Min:+5.3190487270464729e+01 Max:+3.7000529789288585e+03 RMS:+7.8871329635892425e+02
 sheleg                                       | Min:+0.0000000000000000e+00 Max:+9.9999998699110425e+14 RMS:+8.2710302491633975e+14
 skin_temperature_at_surface                  | Min:+2.2610392580881532e+02 Max:+3.0870787055848893e+02 RMS:+2.8682898951704419e+02
@@ -294,7 +294,7 @@ cloud_liquid_ice                             | Min:+0.0000000000000000e+00 Max:+
 cloud_liquid_water                           | Min:+0.0000000000000000e+00 Max:+3.7187223337861486e-04 RMS:+2.1328689307975665e-05
 convective_cloud_area_fraction               | Min:+0.0000000000000000e+00 Max:+9.7491795754037258e-01 RMS:+4.4261669473537484e-02
 eastward_wind                                | Min:-1.0683894070909906e+02 Max:+1.7565275657988866e+02 RMS:+2.6572912740577973e+01
-eastward_wind_at_surface                     | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
+eastward_wind_at_10m                         | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134099e+00
 fraction_of_ice                              | Min:+0.0000000000000000e+00 Max:+1.0000000000000000e+00 RMS:+1.4336055637502587e-01
 fraction_of_lake                             | Min:+0.0000000000000000e+00 Max:+8.2433401421318375e-01 RMS:+3.9135745916011447e-02
 fraction_of_land                             | Min:+0.0000000000000000e+00 Max:+1.0000000000000002e+00 RMS:+5.0978827022558648e-01
@@ -306,7 +306,7 @@ isotropic_variance_of_filtered_topography    | Min:+0.0000000000000000e+00 Max:+
 lower_index_where_Kh_greater_than_2          | Min:-1.0000000000000002e+00 Max:+7.1000000000000014e+01 RMS:+6.2021824558468488e+01
 mole_fraction_of_ozone_in_air                | Min:+1.2994716169944629e-02 Max:+3.6242733030632984e+01 RMS:+3.7263249064682706e+00
 northward_wind                               | Min:-1.0131538354824927e+02 Max:+1.1392380238338727e+02 RMS:+1.1336995069784003e+01
-northward_wind_at_surface                    | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
+northward_wind_at_10m                        | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
 planetary_boundary_layer_height              | Min:+5.3190487270464729e+01 Max:+3.7000529789288585e+03 RMS:+7.8871329635892425e+02
 sheleg                                       | Min:+0.0000000000000000e+00 Max:+9.9999998699110425e+14 RMS:+8.2710302491633975e+14
 skin_temperature_at_surface                  | Min:+2.2610392580881532e+02 Max:+3.0870787055848893e+02 RMS:+2.8682898951704419e+02

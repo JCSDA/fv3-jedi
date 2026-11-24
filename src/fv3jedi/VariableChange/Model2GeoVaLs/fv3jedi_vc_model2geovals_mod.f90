@@ -276,7 +276,7 @@ real(kind=kind_real), allocatable :: vegetation_area_fraction                  (
 real(kind=kind_real), allocatable :: soil_temperature                          (:,:,:)
 real(kind=kind_real), allocatable :: surface_snow_thickness                    (:,:,:)
 real(kind=kind_real), allocatable :: wind_speed_at_10m                         (:,:,:)
-real(kind=kind_real), allocatable :: wind_from_direction_at_10m                (:,:,:)
+real(kind=kind_real), allocatable :: wind_to_direction_at_10m                (:,:,:)
 real(kind=kind_real), allocatable :: sea_surface_salinity                      (:,:,:)
 real(kind=kind_real), allocatable :: skin_temperature_at_surface               (:,:,:)
 
@@ -309,7 +309,7 @@ if (xg%has_field('water_vapor_mixing_ratio_wrt_moist_air')) then
   call xg%get_field('water_vapor_mixing_ratio_wrt_moist_air',  field_ptr)
   where(field_ptr < qmin) field_ptr = qmin
 endif
-  
+
 ! if (geom%f_comm%rank()==0) then
 !   do f = 1, size(xm%fields)
 !     print*, 'Model2GeoVaLs.changeVar, Model fields:   ', trim(xm%fields(f)%long_name)
@@ -375,7 +375,7 @@ endif
 have_q = .false.
 if (xm%has_field('water_vapor_mixing_ratio_wrt_moist_air')) then
   call xm%get_field('water_vapor_mixing_ratio_wrt_moist_air',  q)
-  
+
 ! The qmin check below mimics GSI for testing purpose
 !-----------------------------------------------------
   where(q < qmin) q = qmin
@@ -537,8 +537,8 @@ endif
 ! f10m (from state)
 ! ----------------
 have_f10m = .false.
-if (xm%has_field('ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m')) then
-  call xm%get_field('ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m', f10m)
+if (xm%has_field('ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer')) then
+  call xm%get_field('ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer', f10m)
   have_f10m = .true.
 endif
 
@@ -552,15 +552,11 @@ if ( have_f10m .and. have_winds ) then
    v_10m(:,:,1) = f10m(:,:,1)*va(:,:,self%npz)
 
    have_10m_wind_velocities = .true.
-elseif ( xm%has_field('eastward_wind_at_surface') .and. &
-         xm%has_field('northward_wind_at_surface') ) then
-   ! WARNING! These names are incorrect, based on the ESM naming standard that JEDI
-   !          has adopted. They are also inconsistent with other correct uses of
-   !          *_at_surface in this file. However, they are the names that GEOS uses,
-   !          and renaming them will be messy. They should be changed to *_at_10m at
-   !          a later time as part of a broader renaming effort.
-   call xm%get_field('eastward_wind_at_surface', u_10m)
-   call xm%get_field('northward_wind_at_surface', v_10m)
+elseif ( xm%has_field('eastward_wind_at_10m') .and. &
+         xm%has_field('northward_wind_at_10m') ) then
+   ! 10 m winds carried by the model (GEOS u10m/v10m)
+   call xm%get_field('eastward_wind_at_10m', u_10m)
+   call xm%get_field('northward_wind_at_10m', v_10m)
 
    have_10m_wind_velocities = .true.
 endif
@@ -574,10 +570,12 @@ if ( have_10m_wind_velocities ) then
    ! atan2(y,x) gives rads north from east
    ! atan2(x,y) gives rads east from north, per CRTM definition
    ! convert to degrees and fix phasing to lie in [0,360]
-    allocate(wind_from_direction_at_10m(self%isc:self%iec,self%jsc:self%jec,1))
-   wind_from_direction_at_10m = constant('rad2deg') * atan2(u_10m, v_10m)
+   ! This is the direction the wind blows toward (CRTM convention), not the meteorological
+   ! "from" direction.
+    allocate(wind_to_direction_at_10m(self%isc:self%iec,self%jsc:self%jec,1))
+   wind_to_direction_at_10m = constant('rad2deg') * atan2(u_10m, v_10m)
    where (u_10m < 0.0_kind_real)
-      wind_from_direction_at_10m = wind_from_direction_at_10m + 360.0_kind_real
+      wind_to_direction_at_10m = wind_to_direction_at_10m + 360.0_kind_real
    end where
 
    have_10m_winds = .true.
@@ -1217,17 +1215,28 @@ do f = 1, size(fields_to_do)
     if (.not. have_crtm_surface) call field_fail(fields_to_do(f))
     field_ptr = vegetation_area_fraction
 
-  case ('wind_speed_at_surface')
+  case ('wind_speed_at_10m')
 
     if (.not. have_10m_winds) call field_fail(fields_to_do(f))
     field_ptr = wind_speed_at_10m
 
-  case ('wind_from_direction_at_surface')
+  case ('wind_to_direction_at_10m')
 
     if (.not. have_10m_winds) call field_fail(fields_to_do(f))
-    field_ptr = wind_from_direction_at_10m
+    field_ptr = wind_to_direction_at_10m
 
-  case ('ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m')
+  case ('eastward_wind_at_10m')
+
+    if (.not. have_10m_wind_velocities) call field_fail(fields_to_do(f))
+    field_ptr = u_10m
+
+  case ('northward_wind_at_10m')
+
+    if (.not. have_10m_wind_velocities) call field_fail(fields_to_do(f))
+    field_ptr = v_10m
+
+
+  case ('ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer')
 
     if (.not. have_f10m) call field_fail(fields_to_do(f))
     field_ptr = f10m
@@ -1414,7 +1423,7 @@ if (allocated(vegetation_area_fraction)) deallocate(vegetation_area_fraction)
 if (allocated(soil_temperature)) deallocate(soil_temperature)
 if (allocated(surface_snow_thickness)) deallocate(surface_snow_thickness)
 if (allocated(wind_speed_at_10m)) deallocate(wind_speed_at_10m)
-if (allocated(wind_from_direction_at_10m)) deallocate(wind_from_direction_at_10m)
+if (allocated(wind_to_direction_at_10m)) deallocate(wind_to_direction_at_10m)
 if (allocated(sea_surface_salinity)) deallocate(sea_surface_salinity)
 if (allocated(skin_temperature_at_surface)) deallocate(skin_temperature_at_surface)
 if (allocated(snwdph)) deallocate(snwdph)

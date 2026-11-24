@@ -34,9 +34,9 @@ background:
        - stc
        - soilMoistureVolumetric
        - totalSnowDepth
-       - eastward_wind_at_surface
-       - northward_wind_at_surface
-       - ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m
+       - eastward_wind_at_surface_adjacent_layer
+       - northward_wind_at_surface_adjacent_layer
+       - ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer
        datapath: Data/inputs/gfs_c12/mem%mem%/
        filename_core: 20201215.000000.fv_core.res.nc
        filename_trcr: 20201215.000000.fv_tracer.res.nc
@@ -56,9 +56,9 @@ background:
          skin_temperature_at_surface: tsea
          soilMoistureVolumetric: smc
          totalSnowDepth: snwdph
-         eastward_wind_at_surface: u_srf
-         northward_wind_at_surface: v_srf
-         ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m: f10m
+         eastward_wind_at_surface_adjacent_layer: u_srf
+         northward_wind_at_surface_adjacent_layer: v_srf
+         ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer: f10m
      pattern: '%mem%'
      nmembers: 3
      zero padding: 3

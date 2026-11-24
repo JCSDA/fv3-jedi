@@ -48,9 +48,9 @@ background:
        - stc
        - soilMoistureVolumetric
        - totalSnowDepth
-       - eastward_wind_at_surface
-       - northward_wind_at_surface
-       - ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m
+       - eastward_wind_at_surface_adjacent_layer
+       - northward_wind_at_surface_adjacent_layer
+       - ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer
        field io names: &field_io_names
          eastward_wind: ua
          northward_wind: va
@@ -64,9 +64,9 @@ background:
          sea_surface_temperature: tsea
          soilMoistureVolumetric: smc
          totalSnowDepth: snwdph
-         eastward_wind_at_surface: u_srf
-         northward_wind_at_surface: v_srf
-         ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m: f10m
+         eastward_wind_at_surface_adjacent_layer: u_srf
+         northward_wind_at_surface_adjacent_layer: v_srf
+         ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer: f10m
        datapath: Data/ModelRunDirs/UFS_warmstart_%mem%/RESTART
        filename_core: 20210323.120000.fv_core.res.nc
        filename_trcr: 20210323.120000.fv_tracer.res.nc

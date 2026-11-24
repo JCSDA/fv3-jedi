@@ -37,9 +37,9 @@ comparestates test:
     - stc
     - soilMoistureVolumetric
     - totalSnowDepth
-    - eastward_wind_at_surface
-    - northward_wind_at_surface
-    - ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m
+    - eastward_wind_at_surface_adjacent_layer
+    - northward_wind_at_surface_adjacent_layer
+    - ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer
     datapath: Data/inputs/gfs_c12/bkg/
     filename_core: 20201215.000000.fv_core.res.nc
     filename_trcr: 20201215.000000.fv_tracer.res.nc
@@ -59,9 +59,9 @@ comparestates test:
       skin_temperature_at_surface: tsea
       soilMoistureVolumetric: smc
       totalSnowDepth: snwdph
-      eastward_wind_at_surface: u_srf
-      northward_wind_at_surface: v_srf
-      ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m: f10m
+      eastward_wind_at_surface_adjacent_layer: u_srf
+      northward_wind_at_surface_adjacent_layer: v_srf
+      ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer: f10m
   state2:
     datetime: 2020-12-15T00:00:00Z
     filetype: fms restart
@@ -84,9 +84,9 @@ comparestates test:
     - stc
     - soilMoistureVolumetric
     - totalSnowDepth
-    - eastward_wind_at_surface
-    - northward_wind_at_surface
-    - ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m
+    - eastward_wind_at_surface_adjacent_layer
+    - northward_wind_at_surface_adjacent_layer
+    - ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer
     datapath: Data/
     filename_core: 20201215.000000.history2restart.fv_core.res.nc
     filename_trcr: 20201215.000000.history2restart.fv_tracer.res.nc

@@ -426,9 +426,9 @@ do i = 1, num_items
     case ("CQ")
       long_name = 'surface_exchange_coefficient_for_moisture'
     case ("U10N")
-      long_name = 'eastward_wind_at_surface'
+      long_name = 'eastward_wind_at_10m'
     case ("V10N")
-      long_name = 'northward_wind_at_surface'
+      long_name = 'northward_wind_at_10m'
     case ('SNOMAS')
       long_name = 'sheleg'
     case ('TSOIL1')

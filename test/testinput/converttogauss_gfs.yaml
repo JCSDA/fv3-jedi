@@ -29,9 +29,9 @@ states to structured grid:
     - stc
     - soilMoistureVolumetric
     - totalSnowDepth
-    - eastward_wind_at_surface
-    - northward_wind_at_surface
-    - ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m
+    - eastward_wind_at_surface_adjacent_layer
+    - northward_wind_at_surface_adjacent_layer
+    - ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer
     - air_pressure_at_surface
     datapath: Data/inputs/gfs_c12/bkg
     filename_core: 20201215.000000.fv_core.res.nc
@@ -52,10 +52,10 @@ states to structured grid:
       skin_temperature_at_surface: tsea
       soilMoistureVolumetric: smc
       totalSnowDepth: snwdph
-      eastward_wind_at_surface: u_srf
-      northward_wind_at_surface: v_srf
+      eastward_wind_at_surface_adjacent_layer: u_srf
+      northward_wind_at_surface_adjacent_layer: v_srf
       air_pressure_at_surface: ps
-      ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m: f10m
+      ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer: f10m
   structured grid interpolation:
     grid type: regular gaussian
     local interpolator type: atlas interpolator

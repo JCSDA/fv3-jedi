@@ -32,9 +32,9 @@ variable change:
   - stc
   - soilMoistureVolumetric
   - totalSnowDepthMeters
-  - eastward_wind_at_surface
-  - northward_wind_at_surface
-  - ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m
+  - eastward_wind_at_surface_adjacent_layer
+  - northward_wind_at_surface_adjacent_layer
+  - ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer
   output variables:
   - eastward_wind
   - northward_wind
@@ -54,9 +54,9 @@ variable change:
   - stc
   - soilMoistureVolumetric
   - totalSnowDepth
-  - eastward_wind_at_surface
-  - northward_wind_at_surface
-  - ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m
+  - eastward_wind_at_surface_adjacent_layer
+  - northward_wind_at_surface_adjacent_layer
+  - ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer
 states:
 - input:
     datetime: 2020-12-15T00:00:00Z
@@ -78,9 +78,9 @@ states:
       skin_temperature_at_surface: tsea
       soilMoistureVolumetric: smc
       totalSnowDepthMeters: snwdphMeters
-      eastward_wind_at_surface: u_srf
-      northward_wind_at_surface: v_srf
-      ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m: f10m
+      eastward_wind_at_surface_adjacent_layer: u_srf
+      northward_wind_at_surface_adjacent_layer: v_srf
+      ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer: f10m
   output:
     filetype: fms restart
     datapath: Data/
@@ -102,9 +102,9 @@ states:
       skin_temperature_at_surface: tsea
       soilMoistureVolumetric: smc
       totalSnowDepth: snwdph
-      eastward_wind_at_surface: u_srf
-      northward_wind_at_surface: v_srf
-      ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m: f10m
+      eastward_wind_at_surface_adjacent_layer: u_srf
+      northward_wind_at_surface_adjacent_layer: v_srf
+      ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer: f10m
 test:
   reference filename: testoutput/convertstate_gfs_history2restart.ref
   test output filename: testoutput/convertstate_gfs_history2restart.test.out

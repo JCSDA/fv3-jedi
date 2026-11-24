@@ -34,9 +34,9 @@ variable change:
   - stc
   - soilMoistureVolumetric
   - totalSnowDepth
-  - eastward_wind_at_surface
-  - northward_wind_at_surface
-  - ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m
+  - eastward_wind_at_surface_adjacent_layer
+  - northward_wind_at_surface_adjacent_layer
+  - ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer
   output variables:
   - relative_humidity
   - air_pressure_at_surface
@@ -60,8 +60,8 @@ variable change:
   - skin_temperature_at_surface_where_snow
   - surface_snow_thickness
   - vegetation_area_fraction
-  - wind_speed_at_surface
-  - wind_from_direction_at_surface
+  - wind_speed_at_10m
+  - wind_to_direction_at_10m
   - leaf_area_index
   - volume_fraction_of_condensed_water_in_soil
   - soil_temperature
@@ -94,15 +94,15 @@ states:
       skin_temperature_at_surface: tsea
       soilMoistureVolumetric: smc
       totalSnowDepth: snwdph
-      eastward_wind_at_surface: u_srf
-      northward_wind_at_surface: v_srf
+      eastward_wind_at_surface_adjacent_layer: u_srf
+      northward_wind_at_surface_adjacent_layer: v_srf
       relative_humidity: rh
       air_pressure_at_surface: ps
       virtual_temperature: tv
       mole_fraction_of_ozone_in_air: o3ppmv
       mole_fraction_of_carbon_dioxide_in_air: co2
       air_upward_absolute_vorticity: vort
-      ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m: f10m
+      ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer: f10m
   output:
    filetype: cube sphere history
    provider: geos

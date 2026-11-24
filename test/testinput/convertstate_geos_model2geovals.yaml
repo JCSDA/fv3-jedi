@@ -37,8 +37,8 @@ variable change:
   - skin_temperature_at_surface
   - soilt
   - soilm
-  - eastward_wind_at_surface
-  - northward_wind_at_surface
+  - eastward_wind_at_10m
+  - northward_wind_at_10m
   output variables:
   - relative_humidity
   - air_pressure_at_surface
@@ -65,8 +65,8 @@ variable change:
   - skin_temperature_at_surface_where_snow
   - surface_snow_thickness
   - vegetation_area_fraction
-  - wind_speed_at_surface
-  - wind_from_direction_at_surface
+  - wind_speed_at_10m
+  - wind_to_direction_at_10m
   - leaf_area_index
   - volume_fraction_of_condensed_water_in_soil
   - soil_temperature
@@ -101,8 +101,8 @@ states:
       fraction_of_lake: frlake
       fraction_of_ice: frseaice
       skin_temperature_at_surface: ts
-      eastward_wind_at_surface: u10m
-      northward_wind_at_surface: v10m
+      eastward_wind_at_10m: u10m
+      northward_wind_at_10m: v10m
       relative_humidity: rh
       air_pressure_at_surface: ps
       virtual_temperature: tv

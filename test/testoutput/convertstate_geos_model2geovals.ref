@@ -6,13 +6,13 @@ air_temperature                              | Min:+1.6475966767142899e+02 Max:+
 cloud_liquid_ice                             | Min:+0.0000000000000000e+00 Max:+6.1421459708836375e-04 RMS:+1.0716262724714961e-05
 cloud_liquid_water                           | Min:+0.0000000000000000e+00 Max:+3.7443301525624470e-04 RMS:+1.9669492594747816e-05
 eastward_wind                                | Min:-1.0683894069329422e+02 Max:+1.7565275658260484e+02 RMS:+2.6572912739623099e+01
-eastward_wind_at_surface                     | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134117e+00
+eastward_wind_at_10m                         | Min:-1.8062565674841707e+01 Max:+2.2796206628119187e+01 RMS:+5.5192579618134117e+00
 fraction_of_ice                              | Min:+0.0000000000000000e+00 Max:+1.0000000000000000e+00 RMS:+1.4336055637502587e-01
 fraction_of_lake                             | Min:+0.0000000000000000e+00 Max:+8.2433401421318375e-01 RMS:+3.9135745916011447e-02
 fraction_of_ocean                            | Min:+0.0000000000000000e+00 Max:+1.0000000000000002e+00 RMS:+8.3445820459710496e-01
 geopotential_at_surface                      | Min:-2.6583901977539068e+02 Max:+4.9849398987285414e+04 RMS:+5.9622785167944930e+03
 northward_wind                               | Min:-1.0131538350191839e+02 Max:+1.1392380235253057e+02 RMS:+1.1336995062132797e+01
-northward_wind_at_surface                    | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
+northward_wind_at_10m                        | Min:-1.4108648338481105e+01 Max:+1.4886593593473570e+01 RMS:+4.5477360637279221e+00
 rain_water                                   | Min:+0.0000000000000000e+00 Max:+1.4114775591314254e-03 RMS:+2.2253001852991836e-05
 sheleg                                       | Min:+0.0000000000000000e+00 Max:+9.9999998699110425e+14 RMS:+8.2710302491634038e+14
 skin_temperature_at_surface                  | Min:+2.2610392580881532e+02 Max:+3.0870787055848893e+02 RMS:+2.8682898951704419e+02
@@ -25,8 +25,8 @@ vtype                                        | Min:+0.0000000000000000e+00 Max:+
 water_vapor_mixing_ratio_wrt_moist_air       | Min:+7.6032568348887588e-08 Max:+1.9126818581745503e-02 RMS:+3.9561269579490395e-03
 ----------------------------------------------------------------------------------------------------
 Variable transform: fv3jedi::VarChaModel2GeoVaLs variable change
-Variable change from: 22 variables: air_pressure_thickness, air_temperature, cloud_liquid_ice, cloud_liquid_water, eastward_wind, eastward_wind_at_surface, fraction_of_ice, fraction_of_lake, fraction_of_ocean, geopotential_at_surface, northward_wind, northward_wind_at_surface, rain_water, sheleg, skin_temperature_at_surface, snow_water, soilm, soilt, stype, vfrac, vtype, water_vapor_mixing_ratio_wrt_moist_air
-Variable change to: 36 variables: relative_humidity, air_pressure_at_surface, virtual_temperature, geopotential_height, height_above_mean_sea_level_at_surface, mole_fraction_of_carbon_dioxide_in_air, water_vapor_mixing_ratio_wrt_dry_air, mass_content_of_cloud_liquid_water_in_atmosphere_layer, mass_content_of_cloud_ice_in_atmosphere_layer, mass_content_of_rain_in_atmosphere_layer, mass_content_of_snow_in_atmosphere_layer, effective_radius_of_cloud_liquid_water_particle, effective_radius_of_cloud_ice_particle, effective_radius_of_rain_particle, effective_radius_of_snow_particle, water_area_fraction, land_area_fraction, ice_area_fraction, surface_snow_area_fraction, skin_temperature_at_surface_where_sea, skin_temperature_at_surface_where_land, skin_temperature_at_surface_where_ice, skin_temperature_at_surface_where_snow, surface_snow_thickness, vegetation_area_fraction, wind_speed_at_surface, wind_from_direction_at_surface, leaf_area_index, volume_fraction_of_condensed_water_in_soil, soil_temperature, land_type_index_NPOESS, vegetation_type_index, soil_type, air_upward_absolute_vorticity, tropopause_pressure, saturation_water_vapor_mixing_ratio_wrt_moist_air
+Variable change from: 22 variables: air_pressure_thickness, air_temperature, cloud_liquid_ice, cloud_liquid_water, eastward_wind, eastward_wind_at_10m, fraction_of_ice, fraction_of_lake, fraction_of_ocean, geopotential_at_surface, northward_wind, northward_wind_at_10m, rain_water, sheleg, skin_temperature_at_surface, snow_water, soilm, soilt, stype, vfrac, vtype, water_vapor_mixing_ratio_wrt_moist_air
+Variable change to: 36 variables: relative_humidity, air_pressure_at_surface, virtual_temperature, geopotential_height, height_above_mean_sea_level_at_surface, mole_fraction_of_carbon_dioxide_in_air, water_vapor_mixing_ratio_wrt_dry_air, mass_content_of_cloud_liquid_water_in_atmosphere_layer, mass_content_of_cloud_ice_in_atmosphere_layer, mass_content_of_rain_in_atmosphere_layer, mass_content_of_snow_in_atmosphere_layer, effective_radius_of_cloud_liquid_water_particle, effective_radius_of_cloud_ice_particle, effective_radius_of_rain_particle, effective_radius_of_snow_particle, water_area_fraction, land_area_fraction, ice_area_fraction, surface_snow_area_fraction, skin_temperature_at_surface_where_sea, skin_temperature_at_surface_where_land, skin_temperature_at_surface_where_ice, skin_temperature_at_surface_where_snow, surface_snow_thickness, vegetation_area_fraction, wind_speed_at_10m, wind_to_direction_at_10m, leaf_area_index, volume_fraction_of_condensed_water_in_soil, soil_temperature, land_type_index_NPOESS, vegetation_type_index, soil_type, air_upward_absolute_vorticity, tropopause_pressure, saturation_water_vapor_mixing_ratio_wrt_moist_air
 State after variable transform: 
 ----------------------------------------------------------------------------------------------------
 State print | number of fields = 36 | cube sphere face size: C12
@@ -64,8 +64,8 @@ virtual_temperature                          | Min:+1.6475996658215601e+02 Max:+
 volume_fraction_of_condensed_water_in_soil   | Min:+1.0982974579477110e-03 Max:+1.0000000000000000e+00 RMS:+9.2950299849371587e-01
 water_area_fraction                          | Min:+0.0000000000000000e+00 Max:+1.0000000000000000e+00 RMS:+8.1720503796420274e-01
 water_vapor_mixing_ratio_wrt_dry_air         | Min:+7.6032574129839490e-08 Max:+1.9499787479243587e-02 RMS:+4.0031173263021967e-03
-wind_from_direction_at_surface               | Min:+2.7984592050615253e-01 Max:+3.5963631376527860e+02 RMS:+2.1049582079978035e+02
-wind_speed_at_surface                        | Min:+1.9593259754541254e-02 Max:+2.3248744763698674e+01 RMS:+7.1515111518036703e+00
+wind_speed_at_10m                            | Min:+1.9593259754541254e-02 Max:+2.3248744763698674e+01 RMS:+7.1515111518036703e+00
+wind_to_direction_at_10m                     | Min:+2.7984592050615253e-01 Max:+3.5963631376527860e+02 RMS:+2.1049582079978035e+02
 ----------------------------------------------------------------------------------------------------
 Output state: 
 ----------------------------------------------------------------------------------------------------
@@ -104,6 +104,6 @@ virtual_temperature                          | Min:+1.6475996658215601e+02 Max:+
 volume_fraction_of_condensed_water_in_soil   | Min:+1.0982974579477110e-03 Max:+1.0000000000000000e+00 RMS:+9.2950299849371587e-01
 water_area_fraction                          | Min:+0.0000000000000000e+00 Max:+1.0000000000000000e+00 RMS:+8.1720503796420274e-01
 water_vapor_mixing_ratio_wrt_dry_air         | Min:+7.6032574129839490e-08 Max:+1.9499787479243587e-02 RMS:+4.0031173263021967e-03
-wind_from_direction_at_surface               | Min:+2.7984592050615253e-01 Max:+3.5963631376527860e+02 RMS:+2.1049582079978035e+02
-wind_speed_at_surface                        | Min:+1.9593259754541254e-02 Max:+2.3248744763698674e+01 RMS:+7.1515111518036703e+00
+wind_speed_at_10m                            | Min:+1.9593259754541254e-02 Max:+2.3248744763698674e+01 RMS:+7.1515111518036703e+00
+wind_to_direction_at_10m                     | Min:+2.7984592050615253e-01 Max:+3.5963631376527860e+02 RMS:+2.1049582079978035e+02
 ----------------------------------------------------------------------------------------------------

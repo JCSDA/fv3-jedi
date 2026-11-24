@@ -60,8 +60,8 @@ cost function:
 #     - vfrac
       - soilt
       - soilm
-      - eastward_wind_at_surface
-      - northward_wind_at_surface
+      - eastward_wind_at_10m
+      - northward_wind_at_10m
       field io names: &field_io_names
         eastward_wind: ua
         northward_wind: va
@@ -79,8 +79,8 @@ cost function:
         fraction_of_ice: frseaice
         skin_temperature_at_surface: ts
         air_pressure_thickness: delp
-        eastward_wind_at_surface: u10m
-        northward_wind_at_surface: v10m
+        eastward_wind_at_10m: u10m
+        northward_wind_at_10m: v10m
     - datetime: 2020-12-15T00:00:00Z
       filetype: cube sphere history
       provider: geos

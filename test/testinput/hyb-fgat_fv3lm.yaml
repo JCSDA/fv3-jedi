@@ -39,8 +39,8 @@ cost function:
     - skin_temperature_at_surface
     - soilt
     - soilm
-    - eastward_wind_at_surface
-    - northward_wind_at_surface
+    - eastward_wind_at_10m
+    - northward_wind_at_10m
     datapath: Data/inputs/geos_c12
     filename_core: 20201214_210000.geos.fv_core.res.nc
     filename_core_out: checkpoint.hyb-fgat_fv3lm.fv_core.res.nc
@@ -81,8 +81,8 @@ cost function:
     - skin_temperature_at_surface
     - soilt
     - soilm
-    - eastward_wind_at_surface
-    - northward_wind_at_surface
+    - eastward_wind_at_10m
+    - northward_wind_at_10m
     field io names: &field_io_names
       eastward_wind: ua
       northward_wind: va
@@ -97,8 +97,8 @@ cost function:
       fraction_of_lake: frlake
       fraction_of_ice: frseaice
       skin_temperature_at_surface: ts
-      eastward_wind_at_surface: u10m
-      northward_wind_at_surface: v10m
+      eastward_wind_at_10m: u10m
+      northward_wind_at_10m: v10m
       air_pressure_at_surface: ps
   background error:
     covariance model: hybrid

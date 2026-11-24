@@ -635,16 +635,34 @@ namespace fv3jedi {
     md.space = "magnitude";
     addFieldMetadata(fieldsmetadata, nlev, md);
 
-    md.longName = "eastward_wind_at_surface";
-    md.units = "ms-1";
+    // GEOS u10m/v10m (10 m wind)
+    md.longName = "eastward_wind_at_10m";
+    md.units = "m s-1";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
     md.space = "magnitude";
     addFieldMetadata(fieldsmetadata, nlev, md);
 
-    md.longName = "northward_wind_at_surface";
-    md.units = "ms-1";
+    md.longName = "northward_wind_at_10m";
+    md.units = "m s-1";
+    md.kind = "double";
+    md.tracer = "false";
+    md.levels = "1";
+    md.space = "magnitude";
+    addFieldMetadata(fieldsmetadata, nlev, md);
+
+    // GFS u_srf/v_srf (fv_srf_wnd.res): wind in the lowest model layer
+    md.longName = "eastward_wind_at_surface_adjacent_layer";
+    md.units = "m s-1";
+    md.kind = "double";
+    md.tracer = "false";
+    md.levels = "1";
+    md.space = "magnitude";
+    addFieldMetadata(fieldsmetadata, nlev, md);
+
+    md.longName = "northward_wind_at_surface_adjacent_layer";
+    md.units = "m s-1";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1139,16 +1157,17 @@ namespace fv3jedi {
     md.space = "magnitude";
     addFieldMetadata(fieldsmetadata, nlev, md);
 
-    md.longName = "wind_speed_at_surface";
-    md.units = "none";
+    md.longName = "wind_speed_at_10m";
+    md.units = "m s-1";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
     md.space = "magnitude";
     addFieldMetadata(fieldsmetadata, nlev, md);
 
-    md.longName = "wind_from_direction_at_surface";
-    md.units = "none";
+    // Direction the 10 m wind blows toward, clockwise from north (CRTM convention)
+    md.longName = "wind_to_direction_at_10m";
+    md.units = "degree";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1211,7 +1230,7 @@ namespace fv3jedi {
     md.space = "magnitude";
     addFieldMetadata(fieldsmetadata, nlev, md);
 
-    md.longName = "ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m";
+    md.longName = "ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer";
     md.units = "none";
     md.kind = "double";
     md.tracer = "false";

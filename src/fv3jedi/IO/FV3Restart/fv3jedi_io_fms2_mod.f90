@@ -2585,8 +2585,8 @@ if (trim(field%long_name) == 'air_pressure_at_surface') io_file = 'surface'
 if (trim(field%long_name) == 'geopotential_at_surface') io_file = 'core'
 
 ! Surface winds go in surface wind file
-if (trim(field%long_name) == 'eastward_wind_at_surface') io_file = 'surface_wind'
-if (trim(field%long_name) == 'northward_wind_at_surface') io_file = 'surface_wind'
+if (trim(field%long_name) == 'eastward_wind_at_surface_adjacent_layer') io_file = 'surface_wind'
+if (trim(field%long_name) == 'northward_wind_at_surface_adjacent_layer') io_file = 'surface_wind'
 
 ! Orog variables if name contains orog
 if (index(trim(field%long_name), 'orog') /= 0) io_file = 'orography'
