@@ -5,9 +5,6 @@ geometry:
   namelist filename: Data/fv3files/input_lam_cmaq.nml
   akbk: Data/inputs/fv3files/akbk64.nc4
 state test:
-  # fv3-jedi geometries need 6N tasks, so the allReduceInPlace test cannot build its serial
-  # member geometry.
-  skip allreduce test: true
   statefile :
     filetype: fms restart
     datetime: 2020-09-03T18:00:00Z

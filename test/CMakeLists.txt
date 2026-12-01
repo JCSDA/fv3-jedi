@@ -175,6 +175,7 @@ list( APPEND fv3jedi_testinput
   testinput/eda_block_3dvar_1.yaml
   testinput/eda_block_3dvar_2.yaml
   testinput/eda_block_3dvar.yaml
+  testinput/ensemble_interfaces_gfs.yaml
   testinput/ensembleb_loc_gfs.yaml
   testinput/ensembleb_nicas_gfs.yaml
   testinput/ensembleb_prep_DATE_gfs.yaml
@@ -581,6 +582,10 @@ endif()
 # ------------
 
 # Executables
+ecbuild_add_executable( TARGET  test_fv3jedi_ensembleinterfaces.x
+                        SOURCES mains/TestEnsembleInterfaces.cc
+                        LIBS    ${FV3JEDI_LIBRARIES})
+
 ecbuild_add_executable( TARGET  test_fv3jedi_errorcovariance.x
                         SOURCES mains/TestErrorCovariance.cc
                         LIBS    ${FV3JEDI_LIBRARIES})
@@ -814,6 +819,11 @@ ecbuild_add_test( TARGET   fv3jedi_state_geos_aerosol_ext
                   MPI      6
                   ARGS     testinput/state_geos_aerosol_ext.yaml
                   COMMAND  test_fv3jedi_state.x )
+
+ecbuild_add_test( TARGET   fv3jedi_ensemble_interfaces_gfs
+                  MPI      12
+                  ARGS     testinput/ensemble_interfaces_gfs.yaml
+                  COMMAND  test_fv3jedi_ensembleinterfaces.x )
 
 ecbuild_add_test( TARGET   fv3jedi_increment_gfs
                   MPI      6

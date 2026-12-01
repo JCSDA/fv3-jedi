@@ -10,9 +10,6 @@ geometry:
   - 1
   - 1
 state test:
-  # fv3-jedi geometries need 6N tasks, so the allReduceInPlace test cannot build its serial
-  # member geometry.
-  skip allreduce test: true
   statefile:
     filetype: fms restart
     datetime: 2020-12-15T00:00:00Z
