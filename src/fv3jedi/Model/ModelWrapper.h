@@ -28,8 +28,6 @@ namespace fv3jedi {
 
 class ModelWrapper : public util::Printable {
  public:
-  static std::vector<std::string> names() {return {"FV3LM", "GEOS", "PSEUDO", "UFS"};}
-
   ModelWrapper(const Geometry &, const eckit::Configuration &);
   ~ModelWrapper() = default;
 

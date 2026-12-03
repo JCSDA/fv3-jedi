@@ -93,6 +93,7 @@ list( APPEND fv3jedi_src_files
   State/fv3jedi_state_mod.F90
   Utilities/Constants.cc
   Utilities/Constants.h
+  Utilities/Traits.cc
   Utilities/Traits.h
   Utilities/interface.h
   Utilities/fv3jedi_communication_mod.f90
