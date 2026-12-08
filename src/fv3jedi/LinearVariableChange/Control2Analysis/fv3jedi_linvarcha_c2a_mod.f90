@@ -357,24 +357,28 @@ if (.not.allocated(fields_to_do)) return
 ! -------------------
 have_tv = .false.
 have_q = .false.
-if (dxa%has_field('air_temperature') .and. dxa%has_field('water_vapor_mixing_ratio_wrt_moist_air')) then
+if (dxa%has_field('air_temperature') .and. dxa%has_field('water_vapor_mixing_ratio_wrt_moist_air') .and. &
+    .not. dxc%has_field('air_temperature') .and. &
+    dxc%has_field('virtual_temperature') .and. &
+    dxc%has_field('water_vapor_mixing_ratio_wrt_moist_air')) then
   call dxa%get_field('air_temperature', t)
   call dxa%get_field('water_vapor_mixing_ratio_wrt_moist_air', q)
   allocate(tv(geom%isc:geom%iec,geom%jsc:geom%jec,geom%npz))
   tv = 0.0_kind_real
   call Tv_to_T_ad(geom, self%tvtraj, tv, self%qtraj, q, t)
   have_tv = .true.
-  if (dxc%has_field('virtual_temperature') .and. dxc%has_field('water_vapor_mixing_ratio_wrt_moist_air')) then
     fields_to_do = [fields_to_do, 'water_vapor_mixing_ratio_wrt_moist_air']
     have_q = .true.
-  endif
 endif
 
 ! A-Grid winds
 ! ------------
 have_psichi = .false.
 have_uava = .false.
-if (dxa%has_field('eastward_wind') .and. dxa%has_field('northward_wind')) then
+if (dxa%has_field('eastward_wind') .and. dxa%has_field('northward_wind') .and. &
+    dxc%has_field('air_horizontal_streamfunction') .and. &
+    dxc%has_field('air_horizontal_velocity_potential')) then
+  
   call dxa%get_field('eastward_wind', ua)
   call dxa%get_field('northward_wind', va)
   allocate(ud(geom%isc:geom%iec  ,geom%jsc:geom%jec+1,1:geom%npz))
@@ -394,7 +398,8 @@ endif
 ! Surface pressure
 ! ----------------
 have_ps = .false.
-if (dxa%has_field('air_pressure_thickness')) then
+if (dxa%has_field('air_pressure_thickness') .and. &
+    dxc%has_field('air_pressure_at_surface')) then
   call dxa%get_field('air_pressure_thickness', delp)
   allocate(ps(geom%isc:geom%iec,geom%jsc:geom%jec,1))
   call ps_to_delp_ad(geom, ps, delp)
