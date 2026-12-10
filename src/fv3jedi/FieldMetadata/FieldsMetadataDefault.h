@@ -132,7 +132,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "air_pressure_thickness";
-    md.units = "pa";
+    md.units = "Pa";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "full";
@@ -180,7 +180,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "ln_air_pressure";
-    md.units = "Pa";
+    md.units = "1";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "full";
@@ -372,7 +372,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "geopotential_at_surface";
-    md.units = "m";
+    md.units = "m2 s-2";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -420,7 +420,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "sheleg";
-    md.units = "none";
+    md.units = "mm";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -476,7 +476,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "tslb";
-    md.units = "none";
+    md.units = "K";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "9";
@@ -596,7 +596,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "smois";
-    md.units = "none";
+    md.units = "m3 m-3";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "9";
@@ -918,7 +918,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "water_vapor_mixing_ratio_wrt_dry_air";
-    md.units = "1";
+    md.units = "kg kg-1";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "full";
@@ -1030,7 +1030,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "effective_radius_of_cloud_liquid_water_particle";
-    md.units = "none";
+    md.units = "um";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "full";
@@ -1038,7 +1038,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "effective_radius_of_cloud_ice_particle";
-    md.units = "none";
+    md.units = "um";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "full";
@@ -1046,7 +1046,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "effective_radius_of_rain_particle";
-    md.units = "none";
+    md.units = "um";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "full";
@@ -1054,7 +1054,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "effective_radius_of_snow_particle";
-    md.units = "none";
+    md.units = "um";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "full";
@@ -1062,7 +1062,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "effective_radius_of_graupel_particle";
-    md.units = "none";
+    md.units = "um";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "full";
@@ -1070,7 +1070,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "effective_radius_of_hail_particle";
-    md.units = "none";
+    md.units = "um";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "full";
@@ -1086,7 +1086,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "water_area_fraction";
-    md.units = "none";
+    md.units = "1";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1094,7 +1094,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "land_area_fraction";
-    md.units = "none";
+    md.units = "1";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1102,7 +1102,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "ice_area_fraction";
-    md.units = "none";
+    md.units = "1";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1110,7 +1110,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "surface_snow_area_fraction";
-    md.units = "none";
+    md.units = "1";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1118,7 +1118,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "skin_temperature_at_surface_where_sea";
-    md.units = "none";
+    md.units = "K";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1126,7 +1126,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "skin_temperature_at_surface_where_land";
-    md.units = "none";
+    md.units = "K";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1134,7 +1134,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "skin_temperature_at_surface_where_ice";
-    md.units = "none";
+    md.units = "K";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1142,7 +1142,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "skin_temperature_at_surface_where_snow";
-    md.units = "none";
+    md.units = "K";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1150,7 +1150,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "surface_snow_thickness";
-    md.units = "none";
+    md.units = "mm";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1158,7 +1158,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "vegetation_area_fraction";
-    md.units = "none";
+    md.units = "1";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1191,7 +1191,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "volume_fraction_of_condensed_water_in_soil";
-    md.units = "none";
+    md.units = "m3 m-3";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1199,7 +1199,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "soil_temperature";
-    md.units = "none";
+    md.units = "K";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1319,7 +1319,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "average_surface_temperature_within_field_of_view";
-    md.units = "none";
+    md.units = "K";
     md.kind = "double";
     md.tracer = "false";
     md.levels = "1";
@@ -1729,7 +1729,7 @@ namespace fv3jedi {
     addFieldMetadata(fieldsmetadata, nlev, md);
 
     md.longName = "mole_fraction_of_ozone_in_air";
-    md.units = "mole_fraction_of_ozone_in_air";
+    md.units = "ppmv";
     md.kind = "double";
     md.tracer = "true";
     md.levels = "full";
